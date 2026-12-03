@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student QR Generator</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #qrcode {
+            margin: 30px auto;
+            width: 256px;
+        }
+
+        .student-card {
+            text-align: center;
+            border: 2px solid #222;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .student-card h2 {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student QR Generator</h1>
+
+    <label>Student ID</label>
+
+    <input
+        type="text"
+        id="studentId"
+        placeholder="Example: 2026-001"
+    >
+
+    <label>Student Name</label>
+
+    <input
+        type="text"
+        id="studentName"
+        placeholder="Example: Juan Dela Cruz"
+    >
+
+    <button onclick="generateQR()">
+        GENERATE QR CODE
+    </button>
+
+
+    <div id="card" class="student-card hidden">
+
+        <h2 id="displayName"></h2>
+
+        <p id="displayId"></p>
+
+        <div id="qrcode"></div>
+
+        <button onclick="printCard()">
+            PRINT
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function generateQR() {
+
+    const id =
+        document.getElementById("studentId").value.trim();
+
+    const name =
+        document.getElementById("studentName").value.trim();
+
+
+    if (!id || !name) {
+
+        alert("Please enter the Student ID and Name.");
+
+        return;
+
+    }
+
+
+    // Clear previous QR
+
+    document.getElementById("qrcode").innerHTML = "";
+
+
+    // Generate QR using Student ID
+
+    new QRCode(
+        document.getElementById("qrcode"),
+        {
+            text: id,
+            width: 256,
+            height: 256,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        }
+    );
+
+
+    document.getElementById(
+        "displayName"
+    ).textContent = name;
+
+
+    document.getElementById(
+        "displayId"
+    ).textContent = "Student ID: " + id;
+
+
+    document.getElementById(
+        "card"
+    ).classList.remove("hidden");
+
+}
+
+
+function printCard() {
+
+    window.print();
+
+}
+
+</script>
+
+</body>
+</html>
